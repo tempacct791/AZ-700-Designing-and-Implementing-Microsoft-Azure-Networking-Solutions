@@ -15,10 +15,13 @@
             "value": "testvm2-nic"
         },
         "vmSize": {
-            "value": "Standard_D2s_v3"
+            "value": "Standard_DS1_v2"
         },
         "adminUsername": {
             "value": "TestUser"
+        },
+        "sshPublicKey": {
+            "value": ""
         }
     }
 }
