@@ -17,7 +17,7 @@
       },
       "vmSize": {
         "type": "string",
-        "defaultValue": "Standard_D2s_v3",
+        "defaultValue": "Standard_DS1_v2",
         "metadata": {
           "description": "Virtual machine size"
         }
@@ -28,10 +28,10 @@
           "description": "Admin username"
         }
       },
-      "adminPassword": {
-        "type": "securestring",
+      "sshPublicKey": {
+        "type": "string",
         "metadata": {
-          "description": "Admin password"
+          "description": "SSH public key"
         }
       }
     },
@@ -57,9 +57,11 @@
                 "osProfile": {
                     "computerName": "[parameters('vmName1')]",
                     "adminUsername": "[parameters('adminUsername')]",
-                    "adminPassword": "[parameters('adminPassword')]",
-                    "windowsConfiguration": {
-                        "provisionVmAgent": "true"
+                    "linuxConfiguration": {
+                        "disablePasswordAuthentication": true,
+                        "ssh": {
+                        "publicKeys": [ { "path": "[concat('/home/', parameters('adminUsername'), '/.ssh/authorized_keys')]", "keyData": "[parameters('sshPublicKey')]" } ]
+                        }
                     }
                 },
                 "hardwareProfile": {
@@ -67,9 +69,9 @@
                 },
                 "storageProfile": {
                     "imageReference": {
-                        "publisher": "MicrosoftWindowsServer",
-                        "offer": "WindowsServer",
-                        "sku": "2019-Datacenter",
+                       "publisher": "Canonical",
+                        "offer": "ubuntu-24_04-lts",
+                        "sku": "server",
                         "version": "latest"
                     },
                     "osDisk": {
@@ -129,12 +131,12 @@
             "properties": {
                 "securityRules": [
                     {
-                        "name": "default-allow-rdp",
+                        "name": "default-allow-ssh",
                         "properties": {
                             "priority": 1000,
                             "sourceAddressPrefix": "*",
                             "protocol": "Tcp",
-                            "destinationPortRange": "3389",
+                            "destinationPortRange": "22",
                             "access": "Allow",
                             "direction": "Inbound",
                             "sourcePortRange": "*",

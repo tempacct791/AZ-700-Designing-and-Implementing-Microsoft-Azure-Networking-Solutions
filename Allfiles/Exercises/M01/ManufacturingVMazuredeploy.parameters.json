@@ -14,7 +14,7 @@
             "value": "Standard_DS1_v2"
         },
         "adminUsername": {
-            "value": "TestUser"
+            "value": "testuser"
         },
         "sshPublicKey": {
             "value": ""
